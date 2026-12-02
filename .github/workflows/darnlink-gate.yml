@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+# darnlink gate: the logic lives once, in darnlink's composite action
+# (txemi/darnlink/recipes). It derives the recipe version from the `ref` in
+# darnlink-gate.json, verifies recipe_sha256 and runs the gate fail-closed.
+# The recipe pin and the policy stay in darnlink-gate.json; to bump darnlink,
+# edit the `ref` there. The `@v0.39.0` below pins only this thin wrapper.
+
+name: darnlink-gate
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: txemi/darnlink/recipes@v0.39.0

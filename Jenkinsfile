@@ -49,7 +49,7 @@ pipeline {
         script {
           // darnlink runs here with darnlinkGate(), the copy of fetch-verify-run that darnlink itself ships
           // (vars/darnlinkGate.groovy): the library is loaded for this build at the version after the @ in
-          // darnlink-gate.json `ref`, the only pin. tools/darnlink_gate.sh stays for the GitHub workflow,
+          // darnlink-gate.json `ref`, the only pin. The GitHub workflow uses the composite action txemi/darnlink/recipes,
           // which cannot load a Jenkins library. Needs v0.33.1 or later (earlier tags carry symlinks).
           def ver = sh(returnStdout: true, script: "python3 -c 'import json;print(json.load(open(\"darnlink-gate.json\"))[\"ref\"].rsplit(\"@\",1)[1])'").trim()
           library identifier: "darnlink@${ver}", retriever: legacySCM([$class: 'GitSCM',
